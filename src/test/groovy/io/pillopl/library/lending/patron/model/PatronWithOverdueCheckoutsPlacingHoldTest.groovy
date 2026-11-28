@@ -125,7 +125,7 @@ class PatronWithOverdueCheckoutsPlacingHoldTest extends Specification {
     }
 
     @PendingFeature(reason = 'README says "more than two overdue checkouts" but PlacingOnHoldPolicy rejects at two (>= MAX_COUNT_OF_OVERDUE_RESOURCES)')
-    def 'TU-05 README specification: a patron with exactly two overdue checkouts at a branch can still place a hold'() {
+    def 'TU-21 README specification: a patron with exactly two overdue checkouts at a branch can still place a hold'() {
         given:
             LibraryBranchId branch = anyBranch()
             Patron patron = patronWithAllPoliciesAndOverdueCheckouts(anyPatronId(), Regular, [(branch): books(2)], 0)
